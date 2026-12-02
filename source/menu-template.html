@@ -8,6 +8,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="Naan 7 : la carte. 44 rue Paris, 91100 Corbeil-Essonnes. 06 05 78 47 24.">
+<link rel="canonical" href="https://naan7.bzyfy.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Naan 7">
+<meta property="og:title" content="Naan 7 · La carte">
+<meta property="og:description" content="Naan, tacos, fried chicken et burgers · Sur place, à emporter · 44 rue Paris, Corbeil-Essonnes · 06 05 78 47 24">
+<meta property="og:url" content="https://naan7.bzyfy.com/">
+<meta property="og:image" content="https://naan7.bzyfy.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://naan7.bzyfy.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Naan 7 · La carte">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <title>Naan 7 · La carte</title>
 <style>
 /* VOICE: bold street-food, confident and appetising, easy to order from
@@ -23,6 +38,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,
 .wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
 .disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;line-height:1.05}
 img{display:block;max-width:100%}
+img,.halal{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
 
 /* hero */
 .hero{text-align:center;padding:0 0 22px}
@@ -106,10 +122,10 @@ footer p{margin:12px 0 0}
 </head>
 <body>
 <header class="hero">
-  <div class="shop"><img src="data:image/webp;base64,__STORE__" width="960" height="720" alt="La façade du restaurant Naan 7" data-en-alt="The Naan 7 shopfront"></div>
+  <div class="shop"><img draggable="false" src="data:image/webp;base64,__STORE__" width="960" height="720" alt="La façade du restaurant Naan 7" data-en-alt="The Naan 7 shopfront"></div>
   <div class="wrap">
     <svg class="halal" viewBox="0 0 120 120" role="img" aria-label="Halal"><circle cx="60" cy="60" r="58" fill="#fff"/><circle cx="60" cy="60" r="53" fill="#12864a"/><circle cx="60" cy="60" r="46" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3.2" opacity=".75"/><text x="60" y="63" text-anchor="middle" font-size="33" font-weight="700" fill="#fff" font-family="system-ui,-apple-system,'Geeza Pro','Noto Naskh Arabic','DejaVu Sans',sans-serif">حلال</text><text x="61.2" y="88" text-anchor="middle" font-size="17" fill="#ffc52b" letter-spacing="2.5" font-family="Anton,Impact,sans-serif">HALAL</text></svg>
-    <h1 style="margin:0"><img class="logo" src="data:image/webp;base64,__LOGO__" width="640" height="235" alt="Naan 7"></h1>
+    <h1 style="margin:0"><img class="logo" draggable="false" src="data:image/webp;base64,__LOGO__" width="640" height="235" alt="Naan 7"></h1>
     <p class="tag disp" data-en="One number, all your cravings!">Un seul numéro, tous vos plaisirs !</p>
     <div class="feat"><span data-en="Eat in">Sur place</span><span data-en="Takeaway">À emporter</span><span data-en="Delivery">Livraison</span><span data-en="Homemade fries">Frites maison</span></div>
     <div class="act">
@@ -126,7 +142,7 @@ footer p{margin:12px 0 0}
 <main class="wrap" id="menu"></main>
 
 <footer>
-  <img class="logo" id="flogo" width="640" height="235" alt="Naan 7" style="margin:0 auto">
+  <img class="logo" id="flogo" draggable="false" width="640" height="235" alt="Naan 7" style="margin:0 auto">
   <p>44 rue Paris, 91100 Corbeil-Essonnes<br><a href="tel:+33605784724">06 05 78 47 24</a></p>
   <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-pressed="true">Français</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
 </footer>
@@ -173,7 +189,7 @@ const fmt=p=>{if(L!=='en'||!p)return p;const m=String(p).match(/^([+]?)(\d+)(?:,
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const it=(n,d,p)=>`<div class="it"><div><span class="nm">${esc(tr(n))}</span>${d?`<span class="d">${esc(tr(d))}</span>`:''}</div>${p?`<span class="pr">${esc(fmt(p))}</span>`:''}</div>`;
 const chips=s=>`<div class="chips">${s.split(', ').map(c=>`<span>${esc(tr(c))}</span>`).join('')}</div>`;
-const pic=s=>s.cut==='wide'?`<img class="cut" src="${PH[s.ph]}" alt="" width="640" height="330" loading="lazy">`:s.cut==='soft'?`<img class="soft" src="${PH[s.ph]}" alt="" width="${s.iw}" height="${s.ih}" loading="lazy">`:`<img src="${PH[s.ph]}" alt="" width="420" height="420" loading="lazy">`;
+const pic=s=>s.cut==='wide'?`<img class="cut" draggable="false" src="${PH[s.ph]}" alt="" width="640" height="330" loading="lazy">`:s.cut==='soft'?`<img class="soft" draggable="false" src="${PH[s.ph]}" alt="" width="${s.iw}" height="${s.ih}" loading="lazy">`:`<img draggable="false" src="${PH[s.ph]}" alt="" width="420" height="420" loading="lazy">`;
 const head=s=>{const tt=tr(s.t),lg=tt.split(/\s+/).some(w=>w.length>=10),t=`<h2 class="disp${lg?' long':''}">${esc(tt)}</h2>${s.s?`<div class="s">${esc(tr(s.s))}</div>`:''}`;return s.ph?`<div class="ban"><div class="t">${t}</div>${pic(s)}</div>`:`<div class="hd">${t}</div>`};
 const groups=s=>(s.g||[]).map(g=>`${g.n?`<div class="gh"><div><h3 class="disp">${esc(tr(g.n))}</h3>${g.sub?`<span class="d">${esc(tr(g.sub))}</span>`:''}</div>${g.p?`<span class="p">${esc(fmt(g.p))}</span>`:''}</div>`:'<div style="height:14px"></div>'}
 <div class="list">${g.i.map(i=>it(i[0],i[1],i[2]||g.p)).join('')}</div>`).join('');
@@ -205,6 +221,7 @@ L='fr';
 statics();render();
 nav.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.id);
  const r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:r?'auto':'smooth'});setOn(a.dataset.id)});
+['contextmenu','dragstart'].forEach(t=>document.addEventListener(t,e=>{const x=e.target;if(x&&x.closest&&x.closest('img,.halal,.ban,.shop,.hero h1'))e.preventDefault()}));
 document.getElementById('flogo').src=document.querySelector('.hero .logo').src;
 }
 </script>
