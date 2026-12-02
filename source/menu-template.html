@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Naan 7 : la carte. 44 rue Paris, 91100 Corbeil-Essonnes. 06 05 78 47 24.">
+<title>Naan 7 · La carte</title>
+<style>
+/* VOICE: bold street-food, confident and appetising, easy to order from
+   IDEA: the Naan 7 poster turned into a phone menu: black board, yellow brush accents
+   PICTURE: real food photos from the Naan 7 poster as section banners
+   COLOUR and TYPE: black, white, Naan 7 yellow; Anton for titles, the phone's own font for text
+   LAYOUT: one column, sticky category bar, every dish on its own row with its price */
+@font-face{font-family:Anton;src:url(data:font/woff2;base64,__ANTON__) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#161616;--card2:#1e1e1e;--line:#2a2a2a;--ink:#fff;--soft:#a6a6a6;--y:#ffc52b}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;line-height:1.05}
+img{display:block;max-width:100%}
+
+/* hero */
+.hero{text-align:center;padding:0 0 22px}
+.shop{position:relative;height:clamp(230px,62vw,330px);overflow:hidden}
+.shop img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.shop::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.15) 0%,rgba(11,11,11,0) 35%,rgba(11,11,11,.75) 78%,var(--bg) 100%)}
+.hero .wrap{position:relative;margin-top:-64px;z-index:1}
+.halal{position:absolute;right:max(18px,env(safe-area-inset-right));top:-108px;width:clamp(64px,18vw,80px);height:auto;transform:rotate(-12deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));z-index:2}
+.logo{width:min(270px,72vw);height:auto;margin:0 auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.tag{color:var(--y);font-size:20px;margin:14px 0 0}
+.feat{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.feat span{font-size:13px;color:#e8e8e8;border:1px solid #3a3a3a;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.act a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;text-decoration:none;font-weight:700;font-size:16px}
+.act svg{width:18px;height:18px;flex:none}
+.call{background:var(--y);color:#111}.call svg{fill:#111}
+.map{background:var(--card2);color:#fff;border:1px solid var(--line)}.map svg{fill:#fff}
+.addr{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.lang{display:inline-flex;gap:2px;padding:3px;margin-top:16px;border-radius:99px;background:var(--card2);border:1px solid var(--line)}
+.lang button{-webkit-appearance:none;appearance:none;border:0;background:none;color:#fff;font:600 14px/1 -apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif;min-height:40px;min-width:92px;padding:0 14px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--y);color:#111}
+.lang button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.86);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid #1f1f1f}
+nav .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:620px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right))}
+nav .row::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:#fff;background:var(--card2);font-size:15px;font-weight:600;height:36px;padding:0 15px;border-radius:18px;display:flex;align-items:center;transition:background .2s,color .2s}
+nav a.on{background:var(--y);color:#111}
+a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+
+/* sections */
+section{padding-top:30px}
+.ban{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;min-height:150px;border-radius:22px;overflow:hidden;
+background:radial-gradient(90% 120% at 100% 50%,#2a2310 0%,#141414 55%,#121212 100%);border:1px solid #222;padding-left:18px}
+.ban img{width:clamp(140px,40vw,190px);height:clamp(140px,40vw,190px);object-fit:cover;margin-right:-6px;
+-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
+.ban img.cut{width:clamp(210px,62vw,290px);height:auto;object-fit:contain;-webkit-mask-image:none;mask-image:none;margin:12px -52px 12px 0;transform:rotate(-7deg);filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))}
+.ban img.soft{width:clamp(170px,50vw,240px);height:auto;object-fit:contain;margin:4px -4px 4px 0;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,transparent 100%)}
+.ban .t{padding:16px 0}
+.ban h2{font-size:clamp(28px,8vw,36px)}
+.ban h2.long{font-size:clamp(23px,6.6vw,31px)}
+h2{font-size:34px;margin:0}
+.ban .s,.hd .s{color:var(--y);font-weight:600;font-size:14px;margin-top:4px}
+.hd{padding:0 2px}
+.note{display:block;background:#1f1a08;border:1px solid #4a3b0e;color:#ffe08a;border-radius:14px;padding:11px 14px;margin-top:14px;font-size:14px;font-weight:500}
+.note b{color:var(--y);white-space:nowrap}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 2px 10px}
+.gh h3{font-size:22px;margin:0;color:#fff}
+.gh .p{background:var(--y);color:#111;font-weight:800;font-size:15px;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.list{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid #1f1f1f}
+.it{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;position:relative}
+.it+.it::before{content:"";position:absolute;top:0;left:16px;right:16px;border-top:1px solid var(--line)}
+.nm{font-weight:700;font-size:17px;display:block}
+.d{display:block;color:var(--soft);font-size:14px;margin-top:3px;line-height:1.35}
+.pr{flex:none;color:var(--y);font-weight:800;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.two{display:flex;gap:8px;flex:none}
+.pb{text-align:center;min-width:64px;border-radius:12px;padding:6px 8px;background:var(--card2)}
+.pb small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--soft);text-transform:uppercase}
+.pb b{font-size:16px;white-space:nowrap}
+.pb.m{background:var(--y);color:#111}.pb.m small{color:#5a4300}
+
+/* tacos steps */
+.step{display:flex;align-items:center;gap:10px;margin:24px 2px 10px}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.step h3{font-size:21px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{background:var(--card2);border:1px solid var(--line);font-size:14px;padding:6px 11px;border-radius:10px}
+.opt{padding:14px 16px;position:relative}
+.opt+.opt::before{content:"";position:absolute;top:0;left:16px;right:16px;border-top:1px solid var(--line)}
+.opt .top{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px}
+
+footer{margin-top:44px;border-top:1px solid #1f1f1f;text-align:center;padding:30px 16px calc(32px + env(safe-area-inset-bottom));color:var(--soft);font-size:14px;line-height:1.6}
+footer .logo{width:170px}
+footer a{color:var(--y);font-weight:700;text-decoration:none}
+footer p{margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){nav a{transition:none}}
+@media (min-width:560px){.ban{height:210px}}
+@media (max-width:350px){.it{gap:10px;padding:14px}.two{gap:6px}.pb{min-width:56px;padding:6px}.nm{-webkit-hyphens:auto;hyphens:auto}.ban img.cut{width:176px;margin-right:-50px}.ban img.soft{width:150px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="shop"><img src="data:image/webp;base64,__STORE__" width="960" height="720" alt="La façade du restaurant Naan 7" data-en-alt="The Naan 7 shopfront"></div>
+  <div class="wrap">
+    <svg class="halal" viewBox="0 0 120 120" role="img" aria-label="Halal"><circle cx="60" cy="60" r="58" fill="#fff"/><circle cx="60" cy="60" r="53" fill="#12864a"/><circle cx="60" cy="60" r="46" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3.2" opacity=".75"/><text x="60" y="63" text-anchor="middle" font-size="33" font-weight="700" fill="#fff" font-family="system-ui,-apple-system,'Geeza Pro','Noto Naskh Arabic','DejaVu Sans',sans-serif">حلال</text><text x="61.2" y="88" text-anchor="middle" font-size="17" fill="#ffc52b" letter-spacing="2.5" font-family="Anton,Impact,sans-serif">HALAL</text></svg>
+    <h1 style="margin:0"><img class="logo" src="data:image/webp;base64,__LOGO__" width="640" height="235" alt="Naan 7"></h1>
+    <p class="tag disp" data-en="One number, all your cravings!">Un seul numéro, tous vos plaisirs !</p>
+    <div class="feat"><span data-en="Eat in">Sur place</span><span data-en="Takeaway">À emporter</span><span data-en="Delivery">Livraison</span><span data-en="Homemade fries">Frites maison</span></div>
+    <div class="act">
+      <a class="call" href="tel:+33605784724"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>06 05 78 47 24</a>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=44+rue+Paris+91100+Corbeil-Essonnes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span data-en="Directions">Itinéraire</span></a>
+    </div>
+    <p class="addr">44 rue Paris, 91100 Corbeil-Essonnes</p>
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-pressed="true">Français</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+  </div>
+</header>
+
+<nav aria-label="Catégories"><div class="row" id="nav"></div></nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer>
+  <img class="logo" id="flogo" width="640" height="235" alt="Naan 7" style="margin:0 auto">
+  <p>44 rue Paris, 91100 Corbeil-Essonnes<br><a href="tel:+33605784724">06 05 78 47 24</a></p>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-pressed="true">Français</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+</footer>
+
+<script>
+{
+const PH={sandwich:'data:image/webp;base64,__P_SANDWICH__',bucket:'data:image/webp;base64,__P_BUCKET__',tacos:'data:image/webp;base64,__P_TACOS__',chicken:'data:image/webp;base64,__P_CHICKEN__',burger:'data:image/webp;base64,__P_BURGER__',texmex:'data:image/webp;base64,__P_TEXMEX__',fries:'data:image/webp;base64,__P_FRIES__',can:'data:image/webp;base64,__P_CAN__'};
+const S=[
+{id:'sandwichs',nav:'Naan sandwichs',t:'Naan sandwichs',s:'Servis avec frites maison',ph:'sandwich',
+ note:'Tous nos sandwichs sont servis avec <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.',
+ g:[
+ {n:'Classics',p:'7,50 €',i:[['Escalope','Nature'],['Tandoori','Poulet mariné aux épices tandoori'],['Curry','Poulet mariné aux épices curry'],['Grec','Poulet'],['Steak',''],['Tenders','Poulet'],['Cordon bleu',''],['Le Chef','Escalope, sauce fromagère']]},
+ {n:'Spéciaux',p:'8,50 €',i:[['Radikal','Poulet curry, escalope poulet, bacon, cheddar, Vache qui rit'],['Farmer','Tenders poulet, steak, œuf, cheddar, Vache qui rit'],['Mix','Escalope poulet, steak, boursin, cheddar, Vache qui rit'],['Suprême','3 steaks 45 g, œuf, boursin, cheddar, Vache qui rit'],['Raclette','Escalope poulet, lardons, raclette, Vache qui rit'],['Impérial','Cordon bleu, steak, bacon, cheddar, Vache qui rit']]},
+ {n:'Authentique',p:'8,50 €',i:[['Chicken thaï','Poulet curry, poulet tandoori, olive, sauce thaï, cheddar, Vache qui rit'],['Mexican','Steak, tenders poulet, poivrons, sauce tabasco, cheddar, Vache qui rit'],['Oriental','Merguez, steak, œuf, poivrons, cheddar, Vache qui rit'],['Suisse','Escalope poulet, steak, sauce fromagère, Vache qui rit']]}
+]},
+{id:'bucket',nav:'Bucket sandwich',t:'Bucket sandwich',s:'Servis avec frites maison',ph:'bucket',cut:'wide',note:'Tous nos bucket sandwichs sont servis avec <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.',g:[
+ {n:'',p:'',i:[['Américain','3 steaks 45 g, cheddar, œuf','8,00 €'],['Bollywood','Poulet mariné curry, olive, cheddar','7,50 €'],['Tandoori Chef','Poulet mariné tandoori, sauce fromagère','7,50 €'],['Tenders maison','Tenders maison, cheddar','7,50 €'],['Big XL','Steaks, tenders, cordon bleu','10,00 €'],['Spécial','Merguez, steaks, œuf','8,50 €']]}
+]},
+{id:'tacos',nav:'Tacos',t:'Compose ton tacos',s:'2 sauces au choix • Frites maison',ph:'tacos',note:'Tous nos tacos sont servis avec <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.',tacos:true},
+{id:'chicken',nav:'Fried chicken',t:'Fried chicken',s:'Fait maison',ph:'chicken',g:[
+ {n:'Menus',p:'',sub:'Avec frites maison, boisson 33 cl et 2 sauces',i:[['Menu Hotwings','10 hotwings','9,00 €'],['Menu Tenders','6 tenders','8,50 €'],['Menu Mix','5 wings + 3 tenders','9,00 €']]},
+ {n:'Family',p:'',sub:'Avec 4 frites maison, 1 boisson 1,5 L et 8 sauces',i:[['Family Wings','25 hotwings','25,00 €'],['Family Tenders','15 tenders','26,00 €'],['Family Mix','15 wings + 10 tenders','26,00 €']]},
+ {n:'Solo',p:'',i:[['Solo Hotwings','10 hotwings','7,00 €'],['Solo Tenders','6 tenders','7,50 €'],['Solo Mix','5 wings + 3 tenders','7,00 €']]}
+]},
+{id:'burgers',nav:'Burgers',t:'Burgers',s:'Seul ou en menu',ph:'burger',note:'Le <b>menu</b> comprend votre burger et des <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.',burgers:[['Cheeseburger','6,00 €','3,50 €'],['Double cheese','7,00 €','4,00 €'],['Chicken burger','7,50 €','5,00 €']]},
+{id:'texmex',nav:'Tex-Mex',t:'Tex-Mex',s:'6 pièces',ph:'texmex',cut:'soft',iw:560,ih:437,g:[
+ {n:'',p:'',i:[['Mozzasticks','','4,00 €'],['Bouchées camembert','','4,00 €'],['Jalapeños','','4,00 €'],['Cheese nuggets','','4,00 €']]}
+]},
+{id:'enfant',nav:'Menu enfant',t:'Menu enfant',ph:'fries',g:[
+ {n:'',p:'',i:[['Menu enfant','Cheeseburger ou 4 nuggets, Capri-Sun, frites maison et Kinder','5,50 €']]}
+]},
+{id:'desserts',nav:'Desserts & boissons',t:'Desserts & boissons',s:'',ph:'can',g:[
+ {n:'Desserts',p:'',i:[['Tiramisu','','3,00 €'],['Tarte','','3,00 €']]},
+ {n:'Boissons',p:'',i:[['Boisson 33 cl','','1,50 €'],['Boisson 1,5 L','','3,00 €']]}
+]}
+];
+const T={size:[['1 viande','7,00 €'],['2 viandes','8,00 €'],['3 viandes','10,00 €']],
+ meats:'Curry, Tandoori, Cordon bleu, Grec, Merguez, Tenders, Nuggets, Steak, Escalope',
+ extras:[['Légumes','+0,50 €','Poivrons, Oignons frits, Champignons, Olives, Cornichons'],['Fromages','+1,00 €','Cheddar, Raclette, Vache qui rit, Fromage râpé, Boursin, Chèvre'],['Viandes','+1,50 €','Curry, Tandoori, Cordon bleu, Grec, Merguez, Tenders, Nuggets, Steak, Escalope, Chorizo, Lardons, Rosti, Bacon, Œuf'],['Gratiné','+1,00 €','Cheddar, Raclette, Vache qui rit, Fromage râpé, Boursin, Chèvre']]};
+const EN={"Naan sandwichs": "Naan sandwiches", "Servis avec frites maison": "Served with homemade fries", "Tous nos sandwichs sont servis avec <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.": "All our sandwiches come with <b>homemade fries</b>. Add a drink for <b>+€1</b>.", "Bucket sandwich": "Bucket sandwiches", "Tous nos bucket sandwichs sont servis avec <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.": "All our bucket sandwiches come with <b>homemade fries</b>. Add a drink for <b>+€1</b>.", "Compose ton tacos": "Build your tacos", "2 sauces au choix • Frites maison": "2 sauces of your choice • Homemade fries", "Tous nos tacos sont servis avec <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.": "All our tacos come with <b>homemade fries</b>. Add a drink for <b>+€1</b>.", "Fait maison": "Homemade", "Seul ou en menu": "On its own or as a meal", "Le <b>menu</b> comprend votre burger et des <b>frites maison</b>. Ajoutez une boisson pour <b>+1 €</b>.": "The <b>meal</b> comes with your burger and <b>homemade fries</b>. Add a drink for <b>+€1</b>.", "6 pièces": "6 pieces", "Menu enfant": "Kids' meal", "Desserts & boissons": "Desserts & drinks", "Spéciaux": "Specials", "Authentique": "Authentic", "Menus": "Meals", "Boissons": "Drinks", "Avec frites maison, boisson 33 cl et 2 sauces": "With homemade fries, a 33 cl drink and 2 sauces", "Avec 4 frites maison, 1 boisson 1,5 L et 8 sauces": "With 4 homemade fries, a 1.5 L drink and 8 sauces", "Grec": "Greek", "Suprême": "Supreme", "Impérial": "Imperial", "Chicken thaï": "Thai Chicken", "Suisse": "Swiss", "Américain": "American", "Tenders maison": "Homemade tenders", "Spécial": "Special", "Menu Hotwings": "Hotwings meal", "Menu Tenders": "Tenders meal", "Menu Mix": "Mix meal", "Bouchées camembert": "Camembert bites", "Tarte": "Tart", "Boisson 33 cl": "Drink 33 cl", "Boisson 1,5 L": "Drink 1.5 L", "Nature": "Plain", "Poulet": "Chicken", "Poulet mariné aux épices tandoori": "Chicken marinated in tandoori spices", "Poulet mariné aux épices curry": "Chicken marinated in curry spices", "Escalope, sauce fromagère": "Escalope, cheese sauce", "Poulet curry, escalope poulet, bacon, cheddar, Vache qui rit": "Curry chicken, chicken escalope, bacon, cheddar, Laughing Cow", "Tenders poulet, steak, œuf, cheddar, Vache qui rit": "Chicken tenders, steak, egg, cheddar, Laughing Cow", "Escalope poulet, steak, boursin, cheddar, Vache qui rit": "Chicken escalope, steak, Boursin, cheddar, Laughing Cow", "3 steaks 45 g, œuf, boursin, cheddar, Vache qui rit": "3 × 45 g steaks, egg, Boursin, cheddar, Laughing Cow", "Escalope poulet, lardons, raclette, Vache qui rit": "Chicken escalope, bacon lardons, raclette, Laughing Cow", "Cordon bleu, steak, bacon, cheddar, Vache qui rit": "Cordon bleu, steak, bacon, cheddar, Laughing Cow", "Poulet curry, poulet tandoori, olive, sauce thaï, cheddar, Vache qui rit": "Curry chicken, tandoori chicken, olives, Thai sauce, cheddar, Laughing Cow", "Steak, tenders poulet, poivrons, sauce tabasco, cheddar, Vache qui rit": "Steak, chicken tenders, peppers, Tabasco sauce, cheddar, Laughing Cow", "Merguez, steak, œuf, poivrons, cheddar, Vache qui rit": "Merguez sausage, steak, egg, peppers, cheddar, Laughing Cow", "Escalope poulet, steak, sauce fromagère, Vache qui rit": "Chicken escalope, steak, cheese sauce, Laughing Cow", "3 steaks 45 g, cheddar, œuf": "3 × 45 g steaks, cheddar, egg", "Poulet mariné curry, olive, cheddar": "Curry-marinated chicken, olives, cheddar", "Poulet mariné tandoori, sauce fromagère": "Tandoori-marinated chicken, cheese sauce", "Tenders maison, cheddar": "Homemade tenders, cheddar", "Merguez, steaks, œuf": "Merguez sausage, steaks, egg", "Cheeseburger ou 4 nuggets, Capri-Sun, frites maison et Kinder": "Cheeseburger or 4 nuggets, Capri-Sun, homemade fries and a Kinder", "1 viande": "1 meat", "2 viandes": "2 meats", "3 viandes": "3 meats", "Légumes": "Vegetables", "Fromages": "Cheeses", "Viandes": "Meats", "Gratiné": "Gratin topping", "Poivrons": "Peppers", "Oignons frits": "Fried onions", "Champignons": "Mushrooms", "Cornichons": "Gherkins", "Vache qui rit": "Laughing Cow", "Fromage râpé": "Grated cheese", "Chèvre": "Goat's cheese", "Lardons": "Bacon lardons", "Rosti": "Rösti", "Œuf": "Egg", "Choisis ta taille": "Choose your size", "Choisis tes viandes": "Choose your meats", "Ajoute des suppléments": "Add extras", "Seul": "Solo", "Menu": "Meal"};
+let L='fr';
+const tr=s=>L==='en'&&s&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
+const fmt=p=>{if(L!=='en'||!p)return p;const m=String(p).match(/^([+]?)(\d+)(?:,(\d+))?\s*€$/);return m?`${m[1]}€${m[2]}${m[3]?'.'+m[3]:''}`:p};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const it=(n,d,p)=>`<div class="it"><div><span class="nm">${esc(tr(n))}</span>${d?`<span class="d">${esc(tr(d))}</span>`:''}</div>${p?`<span class="pr">${esc(fmt(p))}</span>`:''}</div>`;
+const chips=s=>`<div class="chips">${s.split(', ').map(c=>`<span>${esc(tr(c))}</span>`).join('')}</div>`;
+const pic=s=>s.cut==='wide'?`<img class="cut" src="${PH[s.ph]}" alt="" width="640" height="330" loading="lazy">`:s.cut==='soft'?`<img class="soft" src="${PH[s.ph]}" alt="" width="${s.iw}" height="${s.ih}" loading="lazy">`:`<img src="${PH[s.ph]}" alt="" width="420" height="420" loading="lazy">`;
+const head=s=>{const tt=tr(s.t),lg=tt.split(/\s+/).some(w=>w.length>=10),t=`<h2 class="disp${lg?' long':''}">${esc(tt)}</h2>${s.s?`<div class="s">${esc(tr(s.s))}</div>`:''}`;return s.ph?`<div class="ban"><div class="t">${t}</div>${pic(s)}</div>`:`<div class="hd">${t}</div>`};
+const groups=s=>(s.g||[]).map(g=>`${g.n?`<div class="gh"><div><h3 class="disp">${esc(tr(g.n))}</h3>${g.sub?`<span class="d">${esc(tr(g.sub))}</span>`:''}</div>${g.p?`<span class="p">${esc(fmt(g.p))}</span>`:''}</div>`:'<div style="height:14px"></div>'}
+<div class="list">${g.i.map(i=>it(i[0],i[1],i[2]||g.p)).join('')}</div>`).join('');
+const tacos=()=>`<div class="step"><i>1</i><h3 class="disp">${esc(tr('Choisis ta taille'))}</h3></div><div class="list">${T.size.map(r=>it(r[0],'',r[1])).join('')}</div>
+<div class="step"><i>2</i><h3 class="disp">${esc(tr('Choisis tes viandes'))}</h3></div><div class="list"><div class="opt">${chips(T.meats)}</div></div>
+<div class="step"><i>3</i><h3 class="disp">${esc(tr('Ajoute des suppléments'))}</h3></div><div class="list">${T.extras.map(e=>`<div class="opt"><div class="top"><span class="nm">${esc(tr(e[0]))}</span><span class="pr">${esc(fmt(e[1]))}</span></div>${chips(e[2])}</div>`).join('')}</div>`;
+const burgers=b=>`<div style="height:14px"></div><div class="list">${b.map(r=>`<div class="it"><span class="nm">${esc(tr(r[0]))}</span><span class="two"><span class="pb"><small>${esc(tr('Seul'))}</small><b>${esc(fmt(r[2]))}</b></span><span class="pb m"><small>${esc(tr('Menu'))}</small><b>${esc(fmt(r[1]))}</b></span></span></div>`).join('')}</div>`;
+
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),row=nav;
+let links=[],cur='';
+const setOn=id=>{if(id===cur)return;cur=id;links.forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on)row.scrollTo({left:a.offsetLeft-(row.clientWidth-a.offsetWidth)/2,behavior:'smooth'})})};
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setOn(e.target.id)}),{rootMargin:'-30% 0px -65% 0px'});
+const inView=()=>{let id=S[0].id;menu.querySelectorAll('section').forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.35)id=x.id});return id};
+const render=()=>{
+ nav.innerHTML=S.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(tr(s.nav))}</a>`).join('');
+ menu.innerHTML=S.map(s=>`<section id="${s.id}">${head(s)}${s.note?`<div class="note">${tr(s.note)}</div>`:''}${s.tacos?tacos():''}${s.burgers?burgers(s.burgers):''}${groups(s)}</section>`).join('');
+ links=[...nav.querySelectorAll('a')];cur='';spy.disconnect();menu.querySelectorAll('section').forEach(x=>spy.observe(x));setOn(inView());
+};
+const statics=()=>{
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.fr===undefined)el.dataset.fr=el.textContent;el.textContent=L==='en'?el.dataset.en:el.dataset.fr});
+ document.querySelectorAll('[data-en-alt]').forEach(el=>{if(el.dataset.frAlt===undefined)el.dataset.frAlt=el.alt;el.alt=L==='en'?el.dataset.enAlt:el.dataset.frAlt});
+ document.querySelector('nav').setAttribute('aria-label',L==='en'?'Categories':'Catégories');
+ document.documentElement.lang=L;document.title=L==='en'?'Naan 7 · Menu':'Naan 7 · La carte';
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+};
+const setLang=l=>{L=l==='en'?'en':'fr';statics();render()};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l!==L)setLang(b.dataset.l)}));
+L='fr';
+statics();render();
+nav.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.id);
+ const r=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:r?'auto':'smooth'});setOn(a.dataset.id)});
+document.getElementById('flogo').src=document.querySelector('.hero .logo').src;
+}
+</script>
+</body>
+</html>

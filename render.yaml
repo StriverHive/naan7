@@ -1,0 +1,12 @@
+# Render Blueprint: New > Blueprint > this repository creates the static site with these settings.
+services:
+  - type: web
+    runtime: static
+    name: naan7-menu
+    branch: main
+    buildCommand: echo "No build step - public/index.html is ready to serve"
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=300
